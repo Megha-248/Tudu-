@@ -1,4 +1,4 @@
-# ✦ NotaLux — Premium Sticky Note To-Do App
+# ✦ Tudu— Premium Sticky Note To-Do App
 
 Elegant productivity for the thoughtful mind.
 
