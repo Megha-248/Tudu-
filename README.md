@@ -9,7 +9,7 @@ Elegant productivity for the thoughtful mind.
 ### 1. Install dependencies
 
 ```bash
-cd notalux
+cd tudu
 npm install
 ```
 
@@ -36,7 +36,7 @@ http://localhost:3000
 ## 📁 Project Structure
 
 ```
-notalux/
+tudu/
 ├── server.js              ← Express server entry point
 ├── package.json
 ├── data/                  ← Auto-created JSON database
@@ -127,4 +127,4 @@ To switch to MongoDB, replace `models/db.js` with Mongoose models — routes sta
 
 ---
 
-© 2025 NotaLux · Crafted with elegance.
+© 2025 Tudu · Crafted with elegance.
