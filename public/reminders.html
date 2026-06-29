@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reminders — TUDU</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Poppins:wght@300;400;500;600&family=Fira+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body class="app-body">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <a href="index.html" class="nav-logo"><span class="logo-icon">✦</span> TUDU</a>
+      <button class="sidebar-close" id="sidebar-close">✕</button>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="sidebar-link"><span class="sl-icon">⊞</span> Dashboard</a>
+      <a href="sticky-notes.html" class="sidebar-link"><span class="sl-icon">📌</span> My Notes</a>
+      <a href="reminders.html" class="sidebar-link active"><span class="sl-icon">🔔</span> Reminders</a>
+      <a href="profile.html" class="sidebar-link"><span class="sl-icon">👤</span> Profile</a>
+      <a href="about.html" class="sidebar-link"><span class="sl-icon">ℹ</span> About</a>
+      <a href="contact.html" class="sidebar-link"><span class="sl-icon">✉</span> Contact</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="user-avatar" id="user-avatar">N</div>
+        <div class="user-info">
+          <span id="sidebar-username">Loading…</span>
+          <span id="sidebar-email" class="user-email"></span>
+        </div>
+      </div>
+      <button id="logout-btn" class="logout-btn" title="Logout">⏻</button>
+    </div>
+  </aside>
+
+  <main class="app-main">
+    <header class="topbar">
+      <button class="menu-toggle" id="menu-toggle">☰</button>
+      <h2 class="topbar-title">Reminders</h2>
+      <div class="topbar-right">
+        <button class="topbar-icon" id="notification-btn">🔔</button>
+        <a href="profile.html" class="topbar-avatar" id="topbar-avatar">N</a>
+      </div>
+    </header>
+
+    <div class="dash-content">
+
+      <section class="page-header-row">
+        <div>
+          <h1 class="page-title">Your Reminders</h1>
+          <p class="page-sub">Never miss a deadline. Stay gently on track.</p>
+        </div>
+        <div>
+          <button id="request-notif-btn" class="btn-primary">Enable Notifications</button>
+        </div>
+      </section>
+
+      <!-- Notification permission banner -->
+      <div id="notif-banner" class="notif-banner hidden">
+        <span>🔔</span>
+        <p>Browser notifications are enabled. You'll be notified before your tasks are due.</p>
+      </div>
+
+      <!-- Reminders grouped -->
+      <div class="reminders-page-grid">
+
+        <div class="reminders-group">
+          <h3 class="reminders-group-title">⏰ Overdue</h3>
+          <ul id="overdue-list" class="reminders-ul">
+            <li class="rem-empty">No overdue tasks. </li>
+          </ul>
+        </div>
+
+        <div class="reminders-group">
+          <h3 class="reminders-group-title">📅 Today</h3>
+          <ul id="today-list" class="reminders-ul">
+            <li class="rem-empty">Nothing due today.</li>
+          </ul>
+        </div>
+
+        <div class="reminders-group">
+          <h3 class="reminders-group-title">🗓 Upcoming</h3>
+          <ul id="upcoming-list" class="reminders-ul">
+            <li class="rem-empty">No upcoming reminders.</li>
+          </ul>
+        </div>
+
+        <div class="reminders-group">
+          <h3 class="reminders-group-title">✅ Reminder Sent</h3>
+          <ul id="sent-list" class="reminders-ul">
+            <li class="rem-empty">No reminders sent yet.</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <script src="js/reminders.js"></script>
+</body>
+</html>

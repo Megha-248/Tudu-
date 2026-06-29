@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile — TUDU</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Poppins:wght@300;400;500;600&family=Fira+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body class="app-body">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <a href="index.html" class="nav-logo"><span class="logo-icon">✦</span> TUDU</a>
+      <button class="sidebar-close" id="sidebar-close">✕</button>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="sidebar-link"><span class="sl-icon">⊞</span> Dashboard</a>
+      <a href="sticky-notes.html" class="sidebar-link"><span class="sl-icon">📌</span> My Notes</a>
+      <a href="reminders.html" class="sidebar-link"><span class="sl-icon">🔔</span> Reminders</a>
+      <a href="profile.html" class="sidebar-link active"><span class="sl-icon">👤</span> Profile</a>
+      <a href="about.html" class="sidebar-link"><span class="sl-icon">ℹ</span> About</a>
+      <a href="contact.html" class="sidebar-link"><span class="sl-icon">✉</span> Contact</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="user-avatar" id="user-avatar">N</div>
+        <div class="user-info">
+          <span id="sidebar-username">Loading…</span>
+          <span id="sidebar-email" class="user-email"></span>
+        </div>
+      </div>
+      <button id="logout-btn" class="logout-btn" title="Logout">⏻</button>
+    </div>
+  </aside>
+
+  <main class="app-main">
+    <header class="topbar">
+      <button class="menu-toggle" id="menu-toggle">☰</button>
+      <h2 class="topbar-title">Profile</h2>
+      <div class="topbar-right">
+        <a href="profile.html" class="topbar-avatar" id="topbar-avatar">N</a>
+      </div>
+    </header>
+
+    <div class="dash-content">
+
+      <section class="profile-hero">
+        <div class="profile-avatar-large" id="profile-avatar-large">N</div>
+        <div>
+          <h1 id="profile-name-display">Your Name</h1>
+          <p id="profile-email-display">your@email.com</p>
+          <p class="profile-joined" id="profile-joined">Member since —</p>
+        </div>
+      </section>
+
+      <div class="profile-grid">
+
+        <!-- Edit profile card -->
+        <div class="profile-card">
+          <h3>Edit Profile</h3>
+          <div id="profile-alert" class="auth-alert hidden"></div>
+          <form id="profile-form" class="auth-form">
+            <div class="form-group">
+              <label>Full name</label>
+              <input type="text" id="profile-name" placeholder="Your name" />
+            </div>
+            <div class="form-group">
+              <label>Email address</label>
+              <input type="email" id="profile-email" placeholder="you@example.com" />
+            </div>
+            <button type="submit" class="btn-primary">Save Changes</button>
+          </form>
+        </div>
+
+        <!-- Change password card -->
+        <div class="profile-card">
+          <h3>Change Password</h3>
+          <div id="pw-alert" class="auth-alert hidden"></div>
+          <form id="password-form" class="auth-form">
+            <div class="form-group">
+              <label>Current password</label>
+              <input type="password" id="current-pw" placeholder="Current password" />
+            </div>
+            <div class="form-group">
+              <label>New password</label>
+              <input type="password" id="new-pw" placeholder="New password (8+ chars)" />
+            </div>
+            <div class="form-group">
+              <label>Confirm new password</label>
+              <input type="password" id="confirm-pw" placeholder="Repeat new password" />
+            </div>
+            <button type="submit" class="btn-primary">Update Password</button>
+          </form>
+        </div>
+
+        <!-- Stats card -->
+        <div class="profile-card profile-stats-card">
+          <h3>Your Stats</h3>
+          <div class="profile-stats">
+            <div class="profile-stat">
+              <span class="ps-number" id="ps-collections">0</span>
+              <span class="ps-label">Collections</span>
+            </div>
+            <div class="profile-stat">
+              <span class="ps-number" id="ps-tasks">0</span>
+              <span class="ps-label">Total Tasks</span>
+            </div>
+            <div class="profile-stat">
+              <span class="ps-number" id="ps-done">0</span>
+              <span class="ps-label">Completed</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Danger zone -->
+        <div class="profile-card danger-card">
+          <h3>Danger Zone</h3>
+          <p>Permanently delete your account and all your notes. This cannot be undone.</p>
+          <button id="delete-account-btn" class="btn-danger">Delete Account</button>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <div class="modal-overlay hidden" id="confirm-delete-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Delete Account</h3>
+        <button class="modal-close" id="close-delete-modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <p>Type <strong>DELETE</strong> to confirm account deletion.</p>
+        <input type="text" id="delete-confirm-input" placeholder="Type DELETE here" class="form-input" style="margin-top:1rem" />
+      </div>
+      <div class="modal-footer">
+        <button class="btn-ghost" id="cancel-delete">Cancel</button>
+        <button class="btn-danger" id="confirm-delete">Delete Forever</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

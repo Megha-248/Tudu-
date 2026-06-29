@@ -1,0 +1,18 @@
+[
+  {
+    "_id": "mqysxn1u3wcya4",
+    "userId": "mqxu9t2nwea3go",
+    "title": "work",
+    "color": "yellow",
+    "createdAt": "2026-06-29T05:53:19.602Z",
+    "updatedAt": "2026-06-29T05:53:19.602Z"
+  },
+  {
+    "_id": "mqysxwto43ri0l",
+    "userId": "mqxu9t2nwea3go",
+    "title": "home",
+    "color": "pink",
+    "createdAt": "2026-06-29T05:53:32.268Z",
+    "updatedAt": "2026-06-29T05:53:32.268Z"
+  }
+]

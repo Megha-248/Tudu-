@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Notes — TUDU</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Poppins:wght@300;400;500;600&family=Fira+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body class="app-body">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <a href="index.html" class="nav-logo"><span class="logo-icon">✦</span> TUDU</a>
+      <button class="sidebar-close" id="sidebar-close">✕</button>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="sidebar-link"><span class="sl-icon">⊞</span> Dashboard</a>
+      <a href="sticky-notes.html" class="sidebar-link active"><span class="sl-icon">📌</span> My Notes</a>
+      <a href="reminders.html" class="sidebar-link"><span class="sl-icon">🔔</span> Reminders</a>
+      <a href="profile.html" class="sidebar-link"><span class="sl-icon">👤</span> Profile</a>
+      <a href="about.html" class="sidebar-link"><span class="sl-icon">ℹ</span> About</a>
+      <a href="contact.html" class="sidebar-link"><span class="sl-icon">✉</span> Contact</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="user-avatar" id="user-avatar">N</div>
+        <div class="user-info">
+          <span id="sidebar-username">Loading…</span>
+          <span id="sidebar-email" class="user-email"></span>
+        </div>
+      </div>
+      <button id="logout-btn" class="logout-btn" title="Logout">⏻</button>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="app-main">
+    <header class="topbar">
+      <button class="menu-toggle" id="menu-toggle" aria-label="Open menu">☰</button>
+      <div class="topbar-search">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="global-search" placeholder="Search notes and tasks…" autocomplete="off" />
+      </div>
+      <div class="topbar-right">
+        <button class="topbar-icon" id="notification-btn" title="Reminders">🔔</button>
+        <a href="profile.html" class="topbar-avatar" id="topbar-avatar">N</a>
+      </div>
+    </header>
+
+    <div class="dash-content">
+
+      <!-- Page header -->
+      <section class="page-header-row">
+        <div>
+          <h1 class="page-title">My Collections</h1>
+          <p class="page-sub">Manage all your sticky note collections.</p>
+        </div>
+        <div class="page-actions">
+          <select id="filter-color" class="form-select">
+            <option value="">All colors</option>
+            <option value="yellow">Yellow</option>
+            <option value="pink">Pink</option>
+            <option value="green">Green</option>
+            <option value="blue">Blue</option>
+            <option value="purple">Purple</option>
+            <option value="orange">Orange</option>
+          </select>
+          <button class="btn-primary" id="new-note-btn">+ New Collection</button>
+        </div>
+      </section>
+
+      <!-- Notes grid -->
+      <div id="notes-grid" class="notes-grid notes-grid-full">
+        <div class="notes-loading" id="notes-loading">Loading your collections…</div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Modals (same as dashboard) -->
+  <div class="modal-overlay hidden" id="new-note-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="note-modal-title">New Collection</h3>
+        <button class="modal-close" id="close-new-note">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>Collection name</label>
+          <input type="text" id="note-title-input" placeholder="e.g. Work, Personal, Ideas…" maxlength="40" />
+        </div>
+        <div class="form-group">
+          <label>Choose a color</label>
+          <div class="color-picker" id="color-picker">
+            <button class="color-swatch active" data-color="yellow" style="background:#FFF3B0" title="Yellow"></button>
+            <button class="color-swatch" data-color="pink" style="background:#F6D6D8" title="Pink"></button>
+            <button class="color-swatch" data-color="green" style="background:#C8DFC6" title="Green"></button>
+            <button class="color-swatch" data-color="blue" style="background:#C6D9F0" title="Blue"></button>
+            <button class="color-swatch" data-color="purple" style="background:#DDD0F0" title="Purple"></button>
+            <button class="color-swatch" data-color="orange" style="background:#FFD9B0" title="Orange"></button>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-ghost" id="cancel-new-note">Cancel</button>
+        <button class="btn-primary" id="save-new-note">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Note detail / tasks modal -->
+  <div class="modal-overlay hidden" id="note-detail-modal">
+    <div class="modal modal-large">
+      <div class="modal-header" id="detail-modal-header">
+        <h3 id="detail-note-title">Collection</h3>
+        <button class="modal-close" id="close-detail-modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <!-- Task input -->
+        <div class="task-input-row">
+          <input type="text" id="new-task-input" placeholder="Add a new task…" maxlength="100" />
+          <select id="new-task-priority" class="form-select">
+            <option value="normal">Normal</option>
+            <option value="high">High</option>
+            <option value="low">Low</option>
+          </select>
+          <input type="date" id="new-task-due-date" title="Due date" />
+          <input type="time" id="new-task-due-time" title="Due time" />
+          <select id="new-task-reminder" class="form-select">
+            <option value="">No reminder</option>
+            <option value="0">At due time</option>
+            <option value="10">10 min before</option>
+            <option value="30">30 min before</option>
+            <option value="60">1 hr before</option>
+            <option value="1440">1 day before</option>
+          </select>
+          <button class="btn-primary btn-sm" id="add-task-btn">Add</button>
+        </div>
+
+        <!-- Filter bar -->
+        <div class="task-filter-bar">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="pending">Pending</button>
+          <button class="filter-btn" data-filter="completed">Completed</button>
+          <button class="filter-btn" data-filter="high">High Priority</button>
+        </div>
+
+        <!-- Task list -->
+        <ul id="task-list" class="task-list">
+          <li class="task-empty-state">No tasks yet. Add one above!</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add task from dashboard quick add -->
+  <div class="modal-overlay hidden" id="add-task-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Add Task</h3>
+        <button class="modal-close" id="close-task-modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>Task name</label>
+          <input type="text" id="task-name-input" placeholder="What needs to be done?" maxlength="100" />
+        </div>
+        <div class="form-group">
+          <label>Add to collection</label>
+          <select id="task-note-select" class="form-select"></select>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Priority</label>
+            <select id="task-priority" class="form-select">
+              <option value="normal">Normal</option>
+              <option value="high">High</option>
+              <option value="low">Low</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Due date</label>
+            <input type="date" id="task-due-date" class="form-input" />
+          </div>
+          <div class="form-group">
+            <label>Due time</label>
+            <input type="time" id="task-due-time" class="form-input" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Reminder</label>
+          <select id="task-reminder" class="form-select">
+            <option value="">No reminder</option>
+            <option value="0">At due time</option>
+            <option value="10">10 minutes before</option>
+            <option value="30">30 minutes before</option>
+            <option value="60">1 hour before</option>
+            <option value="1440">1 day before</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-ghost" id="cancel-task">Cancel</button>
+        <button class="btn-primary" id="save-task">Add Task</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="search-results hidden" id="search-results">
+    <div id="search-results-inner"></div>
+  </div>
+
+  <script src="js/stickynotes.js"></script>
+</body>
+</html>

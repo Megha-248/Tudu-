@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Up — TUDU</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Poppins:wght@300;400;500;600&family=Fira+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+</head>
+<body class="auth-body">
+
+  <div class="auth-bg">
+    <div class="auth-orb auth-orb-1"></div>
+    <div class="auth-orb auth-orb-2"></div>
+  </div>
+
+  <div class="auth-wrapper">
+
+    <!-- Left decorative panel -->
+    <div class="auth-panel auth-panel-left">
+      <a href="index.html" class="auth-logo">
+        <span class="logo-icon">✦</span> TUDU
+      </a>
+      <div class="auth-panel-content">
+        <div class="auth-note-preview">
+          <div class="preview-note pn-green">
+            <div class="pn-title">New Beginnings</div>
+            <div class="pn-task">☐ Set weekly goals</div>
+            <div class="pn-task">☐ Plan the quarter</div>
+            <div class="pn-task">☐ Think bigger</div>
+          </div>
+          <div class="preview-note pn-purple">
+            <div class="pn-title">Creativity</div>
+            <div class="pn-task">☐ Explore ideas</div>
+            <div class="pn-task">☐ Write freely</div>
+          </div>
+        </div>
+        <h2 class="auth-panel-headline">Your canvas<br /><em>awaits.</em></h2>
+        <p>Build your first collection in under a minute.</p>
+      </div>
+    </div>
+
+    <!-- Right form panel -->
+    <div class="auth-panel auth-panel-right">
+      <div class="auth-form-container">
+        <div class="auth-form-header">
+          <h1>Create your account.</h1>
+          <p>Join TUDU and start organizing beautifully.</p>
+        </div>
+
+        <div id="auth-alert" class="auth-alert hidden"></div>
+
+        <form id="signup-form" class="auth-form" novalidate>
+          <div class="form-group">
+            <label for="name">Full name</label>
+            <input type="text" id="name" name="name" placeholder="Your name" autocomplete="name" required />
+            <span class="field-error" id="name-error"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email address</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required />
+            <span class="field-error" id="email-error"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password</label>
+            <div class="password-wrap">
+              <input type="password" id="password" name="password" placeholder="8+ characters" autocomplete="new-password" required />
+              <button type="button" class="toggle-pw" id="toggle-pw" aria-label="Show password">👁</button>
+            </div>
+            <span class="field-error" id="password-error"></span>
+            <!-- Strength meter -->
+            <div class="strength-meter">
+              <div class="strength-bar" id="strength-bar"></div>
+            </div>
+            <span class="strength-label" id="strength-label"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="confirm-password">Confirm password</label>
+            <div class="password-wrap">
+              <input type="password" id="confirm-password" name="confirm-password" placeholder="Repeat your password" autocomplete="new-password" required />
+            </div>
+            <span class="field-error" id="confirm-error"></span>
+          </div>
+
+          <button type="submit" class="btn-primary btn-full" id="signup-btn">
+            <span class="btn-text">Create Account</span>
+            <span class="btn-spinner hidden">⏳</span>
+          </button>
+        </form>
+
+        <div class="auth-divider"><span>or</span></div>
+
+        <p class="auth-switch">
+          Already have an account? <a href="login.html">Sign in</a>
+        </p>
+
+        <a href="index.html" class="auth-back">← Back to home</a>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="js/auth.js"></script>
+</body>
+</html>
